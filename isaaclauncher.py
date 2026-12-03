@@ -2,14 +2,21 @@ import tkinter as tk
 import os
 import subprocess
 from tkinter import filedialog
+import customtkinter as ctk
+
 #usual path for option ini file
 isaacpath = os.path.join(os.path.expanduser('~'), 'Documents', 'My Games', "Binding of Isaac Repentance+", 'options.ini')
 #screen setup
-root = tk.Tk()
+root = ctk.CTk()
 root.geometry("300x300")
 root.title('Isaac Launcher')
 #variabel for textbox
 checkdebug  = tk.BooleanVar()
+
+
+ctk.set_appearance_mode("Dark")
+root.tk.call('tk', 'scaling', 2)
+
 #select path
 def selectpath():
     global isaacpath
@@ -26,7 +33,7 @@ def indexfinder(string):
 with open(isaacpath, 'r') as f:
     file = f.readlines()
 
-
+#launch mods def
 def launchmods():
     if 'options.ini' not in isaacpath:
         temp_label = tk.Label(root, text="this isn't the option.ini file", fg='red')
@@ -45,7 +52,7 @@ def launchmods():
     steam_url = "steam://rungameid/250900"
     subprocess.Popen(["cmd", "/c", "start", steam_url], shell=True)
     root.destroy()
-
+#launch without mods
 def launchnomod():
     #check if file exist
     if 'options.ini' not in isaacpath:
@@ -71,36 +78,39 @@ def launchnomod():
     root.destroy()
 
 #grab dir for option ini
-getdir = tk.Button(root, text='select where the options.ini file is', command=selectpath)
+getdir = ctk.CTkButton(root, text='select where the options.ini file is', command=selectpath, corner_radius=10, fg_color='green', border_width=1, border_color="black")
+
+
+getdir.pack(pady=20)
 getdir.pack()
 
+
+#set to system dark
+ctk.set_appearance_mode("Dark")
+
 #launch mod button
-launchmod = tk.Button(root, text="Launch with Mods", command=launchmods,
-    font=("Arial", 12, "bold"),
-    bg="#3498db",
-    fg="white",
-    activeforeground="white",
-    bd=0,
-    padx=20,
-    pady=10,
-    cursor="hand2"
+launchmod = ctk.CTkButton(root, text="Launch with Mods", command=launchmods,
+    font=("Arial", 20, "bold"),
+    corner_radius=10,
+    fg_color=("beige"),
+    border_width= 1,
+    border_color="black",
+    text_color="black",
                         )
 #button to launc with mods
 launchmod.pack(pady=20)
-nolaunchmod = tk.Button(root, text="Launch without mods", command=launchnomod,
-    font=("Arial", 12, "bold"),
-    bg="#3498db",
-    fg="white",
-    activeforeground="white",
-    bd=0,
-    padx=20,
-    pady=10,
-    cursor="hand2"
+nolaunchmod = ctk.CTkButton(root, text="Launch without mods", command=launchnomod,
+    font=("Arial", 20, "bold"),
+    corner_radius=10,
+    fg_color=("beige"),
+    border_width= 1,
+    border_color="black",
+    text_color="black",
                         )
 
 nolaunchmod.pack(pady=20)
 #checkbox for enable console
-checkbox = tk.Checkbutton(root, text= 'Enable debug console', variable=checkdebug)
+checkbox = ctk.CTkCheckBox(root, text= 'Enable debug console', variable=checkdebug)
 checkbox.pack()
 #run screen
 root.mainloop()

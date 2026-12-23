@@ -5,11 +5,19 @@ from tkinter import filedialog
 import customtkinter as ctk
 
 #usual path for option ini file
-isaacpath = os.path.join(os.path.expanduser('~'), 'Documents', 'My Games', "Binding of Isaac Repentance+", 'options.ini')
+
+donotdeletepath = os.path.join(os.path.expanduser('~'), 'Documents', 'optionini.text')
+try:
+    isaacpath = open(donotdeletepath, 'r').read()
+except FileNotFoundError:
+    isaacpath = os.path.join(os.path.expanduser('~'), 'Documents', 'My Games', "Binding of Isaac Repentance+",
+                             'options.ini')
+
 #screen setup
 root = ctk.CTk()
 root.geometry("300x300")
 root.title('Isaac Launcher')
+
 #variabel for textbox
 checkdebug  = tk.BooleanVar()
 
@@ -21,6 +29,14 @@ root.tk.call('tk', 'scaling', 2)
 def selectpath():
     global isaacpath
     isaacpath = filedialog.askopenfilename(title="Select a File")
+    try:
+        with open(donotdeletepath, 'x') as f:
+            f.write(isaacpath)
+    except FileExistsError:
+        with open(donotdeletepath, 'w') as f:
+            f.write(isaacpath)
+
+
     return isaacpath
 #finds which index somthing is
 def indexfinder(string):
